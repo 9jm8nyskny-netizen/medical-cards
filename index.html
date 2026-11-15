@@ -480,7 +480,7 @@ const db = getFirestore(fbApp);
 setPersistence(auth, browserSessionPersistence).catch(()=>{});
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261107165221';
+const APP_BUILD = '20261115155836';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -1976,7 +1976,7 @@ function renderLog(){
         <div><label class="field-label">بحث</label><input id="fq" placeholder="اسم، هوية، رقم طلب" value="${esc(S.filters.q)}"></div>
         <div><label class="field-label">الحالة</label><select id="fstatus">
           <option value="" ${S.filters.status===''?'selected':''}>الكل</option>
-          ${Object.entries(STATUS).map(([k,v])=>`<option value="${k}" ${S.filters.status===k?'selected':''}>${v.label}</option>`).join('')}
+          ${Object.entries(STATUS).filter(([k])=>k!=='completed').map(([k,v])=>`<option value="${k}" ${S.filters.status===k?'selected':''}>${v.label}</option>`).join('')}
         </select></div>
         <div><label class="field-label">الشركة</label><select id="fcompany"><option value="">الكل</option>${companies.map(c=>`<option ${S.filters.company===c?'selected':''}>${esc(c)}</option>`).join('')}</select></div>
         <div><label class="field-label">من تاريخ</label><input type="date" id="ffrom" value="${S.filters.from}"></div>
@@ -2002,7 +2002,7 @@ function renderLog(){
 function renderLogTable(){
   const wrap = $('#logTableWrap'); if(!wrap) return;
   const f = S.filters;
-  let items = S.requests.slice();
+  let items = S.requests.filter(r=>normStatus(r.status)!=='completed'); // المكتملة تظهر فقط في «طلبات مكتملة»
   if(f.q){ const q = f.q.toLowerCase(); items = items.filter(r => [r.employeeNameAr,r.employeeNameEn,r.idNumber,r.requestNumber].some(v=> (v||'').toLowerCase().includes(q))); }
   if(f.status) items = items.filter(r=>r.status===f.status);
   if(f.company) items = items.filter(r=>r.companyName===f.company);
