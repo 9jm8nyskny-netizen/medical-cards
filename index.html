@@ -72,7 +72,7 @@
 'عربي':'Arabic','مفتوح':'Open','الشركه':'Company','حفظ':'Save','تعديل':'Edit','إضافة':'Add','تم الإرسال':'Sent','إرسال رسالة واتساب للموظف':'Send WhatsApp message to employee','تعديل بيانات الطلب':'Edit request data',
 };
 var PARTIAL = {
-'الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
+'تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
 'طلب فحص جديد رقم':'New exam request no.','تم إنشاء الطلب رقم':'Request created no.','تم إنشاء الطلب':'Request created','تم إكمال الطلب':'Request completed','تم رفض الطلب':'Request rejected','تم حذف الطلب':'Request deleted','تم حفظ التعديلات':'Changes saved',
 'اكتمل طلب الفحص رقم':'Exam request completed no.','تم رفض طلب الفحص رقم':'Exam request rejected no.','تحديث حالة طلب الفحص رقم':'Exam request status updated no.','هل أنت متأكد من حذف طلب رقم':'Are you sure you want to delete request no.','هل أنت متأكد من حذف حساب':'Are you sure you want to delete the account of',
 'تم تعديل بيانات الطلب بواسطة HR':'Request data edited by HR','تم فتح رسالة واتساب للموظف':'WhatsApp message opened for employee','تم استيراد الطلب من ملف إكسل':'Request imported from Excel file','طلب فحص جديد من ملف إكسل':'New exam request from Excel file',
@@ -480,7 +480,7 @@ const db = getFirestore(fbApp);
 setPersistence(auth, browserSessionPersistence).catch(()=>{});
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261115155836';
+const APP_BUILD = '20261115161254';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -902,6 +902,81 @@ function initAlerts(){
   };
   document.addEventListener('click', first, { once:true });
   document.addEventListener('keydown', unlockAudio, { once:true });
+}
+
+/* ============================= EXPORT (Excel / PDF) ============================= */
+const iconDownload = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></svg>`;
+function exportItems(){
+  const byId = new Map(S.requests.map(r=>[r.id,r]));
+  return (S.logVisibleIds||[]).map(id=>byId.get(id)).filter(Boolean);
+}
+function exportRows(items, full){
+  const T = window.MASAR_TR || (x=>x);
+  const stl = r => T((STATUS[normStatus(r.status)]||STATUS.sent).label);
+  const typ = r => T((REQTYPE[r.requestType]||REQTYPE.new).label);
+  const d = v => v ? fmtMailDate(v) : '';
+  const head = full
+    ? ['#','رقم الطلب','اسم الموظف (عربي)','اسم الموظف (إنجليزي)','رقم الهوية','الجوال','الإيميل','الشركة','فاتورة باسم','نوع الطلب','نوع الفحص','الحالة','تاريخ الطلب','تاريخ الفحص','ملاحظات']
+    : ['#','رقم الطلب','الموظف','رقم الهوية','الجوال','الشركة','نوع الطلب','الحالة','تاريخ الطلب'];
+  const rows = items.map((r,i)=> full
+    ? [i+1, r.requestNumber||'', r.employeeNameAr||'', r.employeeNameEn||'', r.idNumber||'', r.employeePhone||'', r.employeeEmail||'', r.companyName||'', r.billingCompany||'', typ(r), r.examType||'', stl(r), d(r.createdAt), d(r.examinedAt), r.notes||'']
+    : [i+1, r.requestNumber||'', r.employeeNameAr||r.employeeNameEn||'', r.idNumber||'', r.employeePhone||'', r.companyName||'', typ(r), stl(r), d(r.createdAt)]);
+  return { head: head.map(h=>T(h)), rows };
+}
+function exportStamp(){ const n=new Date(), p=x=>String(x).padStart(2,'0'); return `${n.getFullYear()}-${p(n.getMonth()+1)}-${p(n.getDate())}`; }
+function exportExcel(){
+  const items = exportItems();
+  if(!items.length){ toast('لا توجد طلبات للتصدير','error'); return; }
+  if(typeof XLSX==='undefined'){ toast('تعذّر تحميل مكتبة الإكسل — تحقق من الاتصال بالإنترنت','error'); return; }
+  const { head, rows } = exportRows(items, true);
+  const ws = XLSX.utils.aoa_to_sheet([head, ...rows]);
+  const widths = [5,18,24,24,15,15,26,20,20,10,16,18,13,13,30];
+  ws['!cols'] = widths.map(w=>({ wch:w }));
+  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:0,c:0}, e:{r:rows.length,c:head.length-1} }) };
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, (window.MASAR_TR||(x=>x))('سجل الطلبات'));
+  wb.Workbook = { Views: [{ RTL: window.MASAR_LANG!=='en' }] };
+  XLSX.writeFile(wb, `masar-requests-${exportStamp()}.xlsx`);
+  toast(`تم تصدير ${items.length} طلب`);
+}
+function exportPDF(){
+  const items = exportItems();
+  if(!items.length){ toast('لا توجد طلبات للتصدير','error'); return; }
+  const T = window.MASAR_TR || (x=>x), en = window.MASAR_LANG==='en';
+  const { head, rows } = exportRows(items, false);
+  const f = S.filters, notes = [];
+  if(f.status) notes.push(`${T('الحالة')}: ${T((STATUS[f.status]||{}).label||f.status)}`);
+  if(f.company) notes.push(`${T('الشركة')}: ${f.company}`);
+  if(f.from) notes.push(`${T('من تاريخ')}: ${f.from}`);
+  if(f.to) notes.push(`${T('إلى تاريخ')}: ${f.to}`);
+  if(f.q) notes.push(`${T('بحث')}: ${f.q}`);
+  const html = `<!doctype html><html dir="${en?'ltr':'rtl'}" lang="${en?'en':'ar'}"><head><meta charset="utf-8"><title>${esc(T('سجل طلبات الفحص الطبي'))}</title>
+<style>
+  @page{ size:A4 landscape; margin:12mm; }
+  *{ box-sizing:border-box; }
+  body{ font-family:'Segoe UI',Tahoma,'Noto Naskh Arabic',Arial,sans-serif; color:#16231F; margin:0; font-size:11px; }
+  .top{ display:flex; justify-content:space-between; align-items:flex-end; border-bottom:3px solid #0E6B5C; padding-bottom:8px; margin-bottom:10px; }
+  h1{ margin:0; font-size:20px; color:#0E6B5C; }
+  .meta{ color:#4C5E58; font-size:11px; text-align:${en?'right':'left'}; line-height:1.6; }
+  table{ width:100%; border-collapse:collapse; }
+  th{ background:#0E6B5C; color:#fff; padding:7px 6px; font-size:11px; text-align:${en?'left':'right'}; }
+  td{ padding:6px; border-bottom:1px solid #DEE7E2; vertical-align:middle; }
+  tr:nth-child(even) td{ background:#F4F8F6; }
+  thead{ display:table-header-group; } tr{ page-break-inside:avoid; }
+  .foot{ margin-top:10px; color:#4C5E58; font-size:10px; text-align:center; }
+</style></head><body>
+<div class="top"><div><h1>${esc(T('سجل طلبات الفحص الطبي'))}</h1><div style="color:#4C5E58;margin-top:4px">${esc(T('مسار'))}${notes.length?' — '+esc(notes.join(' | ')):''}</div></div>
+<div class="meta">${esc(en?'Date':'التاريخ')}: ${exportStamp()}<br>${esc(en?'Total requests':'عدد الطلبات')}: ${items.length}</div></div>
+<table><thead><tr>${head.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead>
+<tbody>${rows.map(r=>`<tr>${r.map(c=>`<td>${esc(String(c))}</td>`).join('')}</tr>`).join('')}</tbody></table>
+<div class="foot">${esc(en?'Generated by Masar':'صدر من منصة مسار')} — ${exportStamp()}</div>
+</body></html>`;
+  const fr = document.createElement('iframe');
+  fr.style.cssText = 'position:fixed;right:0;bottom:0;width:0;height:0;border:0';
+  document.body.appendChild(fr);
+  fr.contentDocument.open(); fr.contentDocument.write(html); fr.contentDocument.close();
+  setTimeout(()=>{ try{ fr.contentWindow.focus(); fr.contentWindow.print(); }catch(e){ toast('تعذّر فتح نافذة الطباعة','error'); } setTimeout(()=>fr.remove(), 60000); }, 400);
+  toast('اختر «حفظ كـ PDF» من نافذة الطباعة');
 }
 
 /* ============================= PRESENCE (online / last seen / last login) ============================= */
@@ -1971,6 +2046,10 @@ function renderLog(){
         <button id="bulkDelBtn" class="btn btn-danger px-3 py-1.5 text-xs" disabled>${iconTrash}<span class="mr-1">حذف المحدد</span></button>
       </div>
     </div>` : ''}` : ''}
+    <div class="flex items-center justify-end gap-2 mb-3" style="flex-wrap:wrap">
+      <button id="exportXlsxBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:#1E8449">${iconDownload}<span class="mr-1">تصدير Excel</span></button>
+      <button id="exportPdfBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:var(--red)">${iconDownload}<span class="mr-1">تصدير PDF</span></button>
+    </div>
     <div class="card p-4 mb-4">
       <div class="filters-grid">
         <div><label class="field-label">بحث</label><input id="fq" placeholder="اسم، هوية، رقم طلب" value="${esc(S.filters.q)}"></div>
@@ -1992,6 +2071,8 @@ function renderLog(){
     const none = $('#selNoneBtn'); if(none) none.onclick = ()=>{ S.selectedIds.clear(); renderLogTable(); };
     const del = $('#bulkDelBtn'); if(del) del.onclick = openBulkDeleteConfirm;
   }
+  $('#exportXlsxBtn').onclick = exportExcel;
+  $('#exportPdfBtn').onclick = exportPDF;
   const apply = ()=>{
     S.filters = { q: $('#fq').value.trim(), status: $('#fstatus').value, company: $('#fcompany').value, from: $('#ffrom').value, to: $('#fto').value };
     renderLogTable();
