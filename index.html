@@ -489,7 +489,7 @@ const auth = initializeAuth(fbApp, { persistence:[browserSessionPersistence, bro
 const db = getFirestore(fbApp);
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261231115208';
+const APP_BUILD = '20261231120257';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -2553,7 +2553,7 @@ function normalizePhone(p){
    وغيرهم يُستخدم اسم حسابه كما هو. */
 const HR_SIGNERS = [
   { ar:'خالد وليد عبدالمحسن القريني', en:'Khalid Waleed Abdulmohsen Al-Quraini', first:['خالد','khalid','khaled'], rest:['وليد','عبدالمحسن','القريني','قريني','waleed','walid','abdulmohsen','alquraini','quraini','alqurini'] },
-  { ar:'عبدالله سفر سعد ال سهواء الغامدي', en:'Abdullah Safar B Alghamdi', first:['عبدالله','بعدالله','abdullah','abdulla','abdallah'], rest:['سفر','سعد','سهواء','الغامدي','غامدي','safar','saad','alghamdi','ghamdi'] },
+  { ar:'عبدالله الغامدي', en:'Abdullah Alghamdi', first:['عبدالله','بعدالله','abdullah','abdulla','abdallah'], rest:['سفر','سعد','سهواء','الغامدي','غامدي','safar','saad','alghamdi','ghamdi'] },
 ];
 function waSigner(name){
   const raw = String(name||'').trim();
