@@ -72,7 +72,7 @@
 'عربي':'Arabic','مفتوح':'Open','الشركه':'Company','حفظ':'Save','تعديل':'Edit','إضافة':'Add','تم الإرسال':'Sent','إرسال رسالة واتساب للموظف':'Send WhatsApp message to employee','تعديل بيانات الطلب':'Edit request data',
 };
 var PARTIAL = {
-'لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
+'لا توجد طلبات في مرحلة «تم الفحص»':'No requests in the “Examined” stage','لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
 'طلب فحص جديد رقم':'New exam request no.','تم إنشاء الطلب رقم':'Request created no.','تم إنشاء الطلب':'Request created','تم إكمال الطلب':'Request completed','تم رفض الطلب':'Request rejected','تم حذف الطلب':'Request deleted','تم حفظ التعديلات':'Changes saved',
 'اكتمل طلب الفحص رقم':'Exam request completed no.','تم رفض طلب الفحص رقم':'Exam request rejected no.','تحديث حالة طلب الفحص رقم':'Exam request status updated no.','هل أنت متأكد من حذف طلب رقم':'Are you sure you want to delete request no.','هل أنت متأكد من حذف حساب':'Are you sure you want to delete the account of',
 'تم تعديل بيانات الطلب بواسطة HR':'Request data edited by HR','تم فتح رسالة واتساب للموظف':'WhatsApp message opened for employee','تم استيراد الطلب من ملف إكسل':'Request imported from Excel file','طلب فحص جديد من ملف إكسل':'New exam request from Excel file',
@@ -480,7 +480,7 @@ const db = getFirestore(fbApp);
 setPersistence(auth, browserSessionPersistence).catch(()=>{});
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261231104823';
+const APP_BUILD = '20261231105019';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -762,6 +762,7 @@ function buildShell(){
     {id:'dashboard', label:'لوحة التحكم', icon:iconGrid},
     {id:'new', label:'طلب فحص جديد', icon:iconPlus},
     {id:'log', label:'سجل الطلبات', icon:iconList},
+    {id:'examined', label:'تم الفحص', icon:iconStageExam},
     {id:'education', label:'بانتظار اجتياز التثقيف', icon:iconClockNav},
     {id:'completed', label:'طلبات مكتملة', icon:iconCheck},
     {id:'users', label:'إدارة المستخدمين', icon:iconUsers},
@@ -769,12 +770,14 @@ function buildShell(){
   ] : isSales ? [
     {id:'dashboard', label:'لوحة التحكم', icon:iconGrid},
     {id:'log', label:'سجل الطلبات', icon:iconList},
+    {id:'examined', label:'تم الفحص', icon:iconStageExam},
     {id:'completed', label:'طلبات مكتملة', icon:iconCheck},
     {id:'users', label:'إدارة المستخدمين', icon:iconUsers},
     {id:'chat', label:'الدردشة', icon:iconChat},
   ] : [
     {id:'inbox', label:'الطلبات الواردة', icon:iconInbox},
     {id:'log', label:'جميع الطلبات', icon:iconList},
+    {id:'examined', label:'تم الفحص', icon:iconStageExam},
     {id:'chat', label:'الدردشة', icon:iconChat},
   ];
 
@@ -856,7 +859,7 @@ function setTab(tab){
   if(tab!=='log'){ S.selectMode=false; S.selectedIds.clear(); }
   S.tab = tab;
   document.querySelectorAll('[data-tab]').forEach(n=> n.classList.toggle('active', n.dataset.tab===tab));
-  const titles = { dashboard:'لوحة التحكم', new:'إنشاء طلب فحص طبي جديد', log:'سجل الطلبات', inbox:'الطلبات الواردة', users:'إدارة المستخدمين', completed:'طلبات مكتملة', education:'بانتظار اجتياز التثقيف', chat:'الدردشة' };
+  const titles = { dashboard:'لوحة التحكم', new:'إنشاء طلب فحص طبي جديد', log:'سجل الطلبات', inbox:'الطلبات الواردة', users:'إدارة المستخدمين', completed:'طلبات مكتملة', examined:'تم الفحص', education:'بانتظار اجتياز التثقيف', chat:'الدردشة' };
   $('#pageTitle').textContent = titles[tab] || '';
   renderTab();
 }
@@ -1456,7 +1459,8 @@ function renderTab(){
   if(S.tab==='log') return renderLog();
   if(S.tab==='inbox') return renderInbox();
   if(S.tab==='users') return renderUsersAdmin();
-  if(S.tab==='education' && S.role==='hr') return renderEducation();
+  if(S.tab==='examined') return renderStagePage('examined','لا توجد طلبات في مرحلة «تم الفحص»');
+  if(S.tab==='education' && S.role==='hr') return renderStagePage('education','لا توجد طلبات بانتظار اجتياز التثقيف');
   if(S.tab==='completed') return renderCompleted();
   if(S.tab==='chat') return renderChat();
 }
@@ -2207,10 +2211,11 @@ function requestsTable(items, opts={}){
 }
 /* ---------------- Completed requests (grouped by month) ---------------- */
 const iconClockNav = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>`;
-function renderEducation(){
+const iconStageExam = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2h9"/></svg>`;
+function renderStagePage(status, emptyTitle){
   const body = $('#pageBody'); if(!body) return;
-  const items = S.requests.filter(r=>normStatus(r.status)==='education').sort((a,b)=>(b.educationAt||b.createdAt||'').localeCompare(a.educationAt||a.createdAt||''));
-  body.innerHTML = `<div class="card overflow-hidden" id="eduWrap">${items.length ? requestsTable(items) : emptyState('لا توجد طلبات بانتظار اجتياز التثقيف', 'ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة.')}</div>`;
+  const items = S.requests.filter(r=>normStatus(r.status)===status).sort((a,b)=>(b[status+'At']||b.createdAt||'').localeCompare(a[status+'At']||a.createdAt||''));
+  body.innerHTML = `<div class="card overflow-hidden">${items.length ? requestsTable(items) : emptyState(emptyTitle, 'ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة.')}</div>`;
   wireRequestTableEvents();
 }
 function renderCompleted(){
