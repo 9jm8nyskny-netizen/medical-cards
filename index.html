@@ -72,7 +72,7 @@
 'عربي':'Arabic','مفتوح':'Open','الشركه':'Company','حفظ':'Save','تعديل':'Edit','إضافة':'Add','تم الإرسال':'Sent','إرسال رسالة واتساب للموظف':'Send WhatsApp message to employee','تعديل بيانات الطلب':'Edit request data',
 };
 var PARTIAL = {
-'إبقائي مسجّلاً على هذا الجهاز':'Keep me signed in on this device','الفرع':'Branch','الفرع الذي يعمل به الموظف':'Branch the employee works at','اختر فرعاً أو اكتب فرعاً جديداً':'Choose a branch or type a new one','تم استيراد':'Imported','طلب جديد،':'new request(s),','وتحديث مرحلة':'and updated the stage of','طلب قائم':'existing request(s)','وتجاهل':'and ignored','مكرر':'duplicate(s)','بانتظار زيارة المركز:':'Awaiting center visit:','حالات غير مستوردة':'Statuses not imported','تم تحديث المرحلة من ملف إكسل':'Stage updated from Excel file','بانتظار زيارة العامل للمركز الطبي':'Awaiting employee visit to the medical center','لا توجد طلبات في مرحلة «تم الفحص»':'No requests in the “Examined” stage','لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
+'الكفالة':'Sponsor','الكفالة:':'Sponsor:','الفرع:':'Branch:','الكفالة (الكفيل)':'Sponsor','الجهة التي على كفالتها الموظف':'Entity sponsoring the employee','كشف الموظفين':'Employees','Excel بكل البيانات':'Excel (all data)','تصدير كل الموظفين':'Export all employees','وإكمال بيانات':'and completed the data of','إبقائي مسجّلاً على هذا الجهاز':'Keep me signed in on this device','الفرع':'Branch','الفرع الذي يعمل به الموظف':'Branch the employee works at','اختر فرعاً أو اكتب فرعاً جديداً':'Choose a branch or type a new one','تم استيراد':'Imported','طلب جديد،':'new request(s),','وتحديث مرحلة':'and updated the stage of','طلب قائم':'existing request(s)','وتجاهل':'and ignored','مكرر':'duplicate(s)','بانتظار زيارة المركز:':'Awaiting center visit:','حالات غير مستوردة':'Statuses not imported','تم تحديث المرحلة من ملف إكسل':'Stage updated from Excel file','بانتظار زيارة العامل للمركز الطبي':'Awaiting employee visit to the medical center','لا توجد طلبات في مرحلة «تم الفحص»':'No requests in the “Examined” stage','لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
 'طلب فحص جديد رقم':'New exam request no.','تم إنشاء الطلب رقم':'Request created no.','تم إنشاء الطلب':'Request created','تم إكمال الطلب':'Request completed','تم رفض الطلب':'Request rejected','تم حذف الطلب':'Request deleted','تم حفظ التعديلات':'Changes saved',
 'اكتمل طلب الفحص رقم':'Exam request completed no.','تم رفض طلب الفحص رقم':'Exam request rejected no.','تحديث حالة طلب الفحص رقم':'Exam request status updated no.','هل أنت متأكد من حذف طلب رقم':'Are you sure you want to delete request no.','هل أنت متأكد من حذف حساب':'Are you sure you want to delete the account of',
 'تم تعديل بيانات الطلب بواسطة HR':'Request data edited by HR','تم فتح رسالة واتساب للموظف':'WhatsApp message opened for employee','تم استيراد الطلب من ملف إكسل':'Request imported from Excel file','طلب فحص جديد من ملف إكسل':'New exam request from Excel file',
@@ -478,7 +478,7 @@ const auth = initializeAuth(fbApp, { persistence:[browserSessionPersistence, bro
 const db = getFirestore(fbApp);
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261231113027';
+const APP_BUILD = '20261231114248';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -948,6 +948,24 @@ function exportExcel(){
   XLSX.writeFile(wb, `masar-requests-${exportStamp()}.xlsx`);
   toast(`تم تصدير ${items.length} طلب`);
 }
+/* كشف الموظفين: الاسم، الفرع، الكفالة، رقم الهوية */
+function exportStaff(items){
+  if(!items.length){ toast('لا توجد طلبات للتصدير','error'); return; }
+  if(typeof XLSX==='undefined'){ toast('تعذّر تحميل مكتبة الإكسل — تحقق من الاتصال بالإنترنت','error'); return; }
+  const T = window.MASAR_TR || (x=>x);
+  const head = ['اسم الموظف','الفرع','الكفالة','رقم الهوية'].map(h=>T(h));
+  const rows = items.map(r=>[r.employeeNameAr||r.employeeNameEn||'', r.branch||'', r.sponsor||'', String(r.idNumber||'')])
+    .sort((a,b)=> a[1].localeCompare(b[1],'ar') || a[0].localeCompare(b[0],'ar'));
+  const ws = XLSX.utils.aoa_to_sheet([head, ...rows]);
+  ws['!cols'] = head.map((h,i)=>({ wch: Math.min(55, Math.max(h.length, ...rows.map(r=>r[i].length)) + 4) }));
+  ws['!autofilter'] = { ref: XLSX.utils.encode_range({ s:{r:0,c:0}, e:{r:rows.length,c:head.length-1} }) };
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, T('كشف الموظفين'));
+  wb.Workbook = { Views: [{ RTL: window.MASAR_LANG!=='en' }] };
+  XLSX.writeFile(wb, `masar-employees-${exportStamp()}.xlsx`);
+  toast(`تم تصدير ${items.length} موظف`);
+}
+function staffBtnHTML(label){ return `<button id="exportStaffBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:#1E8449">${iconDownload}<span class="mr-1">${label||'تصدير Excel'}</span></button>`; }
 function exportPDF(){
   const items = exportItems();
   if(!items.length){ toast('لا توجد طلبات للتصدير','error'); return; }
@@ -1240,8 +1258,10 @@ function subscribeAll(){
 function refreshDatalists(){
   const c = $('#companiesList'); if(c) c.innerHTML = S.companies.map(x=>`<option value="${esc(x)}">`).join('');
   const b = $('#billingList'); if(b) b.innerHTML = S.companies.map(x=>`<option value="${esc(x)}">`).join('');
+  const sp = $('#sponsorsList'); if(sp) sp.innerHTML = sponsorList().map(x=>`<option value="${esc(x)}">`).join('');
   const br = $('#branchesList'); if(br) br.innerHTML = branchList().map(x=>`<option value="${esc(x)}">`).join('');
 }
+function sponsorList(){ return Array.from(new Set(S.requests.map(r=>(r.sponsor||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ar')); }
 function branchList(){ return Array.from(new Set(S.requests.map(r=>(r.branch||'').trim()).filter(Boolean))).sort((a,b)=>a.localeCompare(b,'ar')); }
 
 /* ---- Photo handling: resize + compress locally in the browser, store as a
@@ -1496,9 +1516,11 @@ function renderDashboard(){
     </div>
     <div class="flex items-center justify-between mb-3">
       ${S.role==='hr' ? `<button id="goNew" class="btn btn-brand px-4 py-2.5 text-sm" style="border-radius:12px;">${iconPlus}<span class="mr-1">طلب جديد</span></button>` : `<span></span>`}
+      ${S.role==='hr' && all.length ? staffBtnHTML('تصدير كل الموظفين') : ''}
       <h3 class="font-bold brandfont">أحدث الطلبات</h3>
     </div>
     <div class="card overflow-hidden">${requestsTable(recent)}</div>`;
+  if($('#exportStaffBtn')) $('#exportStaffBtn').onclick = ()=>exportStaff(S.requests.filter(r=>r.status!=='rejected'));
   if(S.role==='hr') $('#goNew').onclick = ()=>setTab('new');
   document.querySelectorAll('[data-goto-status]').forEach(tile=>{
     tile.onclick = ()=>{
@@ -1540,6 +1562,7 @@ function renderNewRequest(){
           </div>
           <div><label class="field-label">الشركة التي سيتم إصدار الفاتورة باسمها *</label><input required list="billingList" name="billingCompany" placeholder="قد تكون نفس الشركة أعلاه"><datalist id="billingList"></datalist></div>
           <div><label class="field-label">الفرع الذي يعمل به الموظف</label><input list="branchesList" name="branch" placeholder="اختر فرعاً أو اكتب فرعاً جديداً"><datalist id="branchesList"></datalist></div>
+          <div><label class="field-label">الكفالة (الكفيل)</label><input list="sponsorsList" name="sponsor" placeholder="الجهة التي على كفالتها الموظف"><datalist id="sponsorsList"></datalist></div>
           <div>
             <label class="field-label">صورة الموظف</label>
             <div class="flex items-center gap-3">
@@ -1617,6 +1640,7 @@ function renderNewRequest(){
         companyName: data.companyName.trim(),
         billingCompany: data.billingCompany.trim(),
         branch: (data.branch||'').trim(),
+        sponsor: (data.sponsor||'').trim(),
         examType: (data.examType||'').trim(),
         notes: (data.notes||'').trim(),
         status: 'sent',
@@ -1658,7 +1682,7 @@ function normalizeHeader(h){
     .replace(/[_\-\/]/g,' ')
     .replace(/\s+/g,' ').trim();
 }
-const IMPORT_FIELD_LABELS = { employeeNameAr:'اسم الموظف', employeePhone:'رقم الجوال', employeeEmail:'الإيميل', employeeNameEn:'الاسم بالإنجليزي', idNumber:'رقم الهوية', companyName:'الشركة', billingCompany:'جهة الفاتورة', branch:'الفرع', examType:'نوع الفحص', notes:'ملاحظات', importStatus:'الحالة' };
+const IMPORT_FIELD_LABELS = { employeeNameAr:'اسم الموظف', employeePhone:'رقم الجوال', employeeEmail:'الإيميل', employeeNameEn:'الاسم بالإنجليزي', idNumber:'رقم الهوية', companyName:'الشركة', billingCompany:'جهة الفاتورة', branch:'الفرع', sponsor:'الكفالة', examType:'نوع الفحص', notes:'ملاحظات', importStatus:'الحالة' };
 const IMPORT_FIELD_SYNONYMS = {
   employeeNameAr: ['اسم الموظف','الموظف','اسم الموظف بالعربي','اسم الموظف عربي','الاسم','اسم','name','employee','employee name','full name'],
   employeeEmail: ['الايميل','الإيميل','ايميل','إيميل','البريد','البريد الالكتروني','البريد الإلكتروني','email','e-mail','mail'],
@@ -1668,6 +1692,7 @@ const IMPORT_FIELD_SYNONYMS = {
   companyName: ['الشركه','شركه','اسم الشركه','جهه العمل','company','company name','employer'],
   billingCompany: ['الفاتوره','فاتوره باسم','تصدر الفاتوره','الشركه الفاتوره','فاتوره تحت مسمى','تحت مسمى','billing','billing company','invoice company'],
   branch: ['الفرع','فرع','branch'],
+  sponsor: ['الكفيل','الكفاله','كفيل','كفاله','على كفاله','اسم الكفيل','sponsor'],
   examType: ['نوع الفحص','الفحص','نوع الكشف','exam type','exam'],
   notes: ['ملاحظات','ملاحظه','notes','note'],
   importStatus: ['الحاله','حاله','حاله الطلب','status'],
@@ -1743,7 +1768,7 @@ function openImportModal(){
           const companyName = get('companyName') || branch || '—';
           parsedRows.push({
             employeeNameAr, employeeNameEn: get('employeeNameEn'), idNumber, employeePhone: get('employeePhone'), employeeEmail: get('employeeEmail'),
-            companyName, branch,
+            companyName, branch, sponsor: get('sponsor'),
             billingCompany: get('billingCompany') || companyName,
             examType: get('examType'), notes: get('notes'), status: importStatus,
           });
@@ -1779,7 +1804,7 @@ function openImportModal(){
     const confirmBtn = wrap.querySelector('#importConfirmBtn');
     const statusEl = wrap.querySelector('#importStatus');
     confirmBtn.disabled = true; confirmBtn.textContent = 'جارِ الاستيراد…';
-    let done = 0, added = 0, advanced = 0, dup = 0, addedSent = 0;
+    let done = 0, added = 0, advanced = 0, dup = 0, filled = 0, addedSent = 0;
     const activeById = new Map();
     S.requests.forEach(r=>{ if(normStatus(r.status)!=='rejected' && r.idNumber) activeById.set(String(r.idNumber).trim(), r); });
     const RANK = { sent:0, examined:1, education:2, completed:3 };
@@ -1788,12 +1813,17 @@ function openImportModal(){
         // طلب قائم بنفس رقم الهوية: لا نكرره؛ نرقّيه فقط إن كانت مرحلة الملف أبعد من مرحلته الحالية
         const existing = activeById.get(String(row.idNumber).trim());
         if(existing){
+          // نكمل الفرع والكفالة الناقصين من الملف دون تغيير قيمة مسجّلة
+          const fill = {};
+          if(row.branch && !(existing.branch||'').trim()) fill.branch = row.branch;
+          if(row.sponsor && !(existing.sponsor||'').trim()) fill.sponsor = row.sponsor;
+          if(Object.keys(fill).length){ await updateDoc(doc(db,'requests',existing.id), { ...fill, updatedAt: nowISO() }); filled++; }
           const cur = RANK[normStatus(existing.status)] ?? 0, want = RANK[row.status] ?? 0;
           if(want > cur){
             await updateDoc(doc(db,'requests',existing.id), { status: row.status, [row.status+'At']: nowISO(), updatedAt: nowISO() });
             await addLog(existing.id, existing.requestNumber, 'تم تحديث المرحلة من ملف إكسل', `${STATUS[row.status].label} — بواسطة ${S.me.name || ''}`);
             advanced++;
-          } else dup++;
+          } else if(!Object.keys(fill).length) dup++;
           done++;
           statusEl.textContent = `جارِ الاستيراد… ${done} / ${parsedRows.length}`;
           continue;
@@ -1803,7 +1833,7 @@ function openImportModal(){
           requestNumber: reqNumber,
           employeeNameAr: row.employeeNameAr, employeeNameEn: row.employeeNameEn || '',
           idNumber: row.idNumber, employeePhone: row.employeePhone || '', employeeEmail: row.employeeEmail || '', photoURL: null,
-          companyName: row.companyName, billingCompany: row.billingCompany, branch: row.branch || '',
+          companyName: row.companyName, billingCompany: row.billingCompany, branch: row.branch || '', sponsor: row.sponsor || '',
           examType: row.examType || '', notes: row.notes || '',
           status: row.status || 'sent', rejectionReason: '',
           createdAt: nowISO(), createdBy: S.me.uid, createdByName: S.me.name || '',
@@ -1822,7 +1852,7 @@ function openImportModal(){
       statusEl.textContent = `جارِ الاستيراد… ${done} / ${parsedRows.length}`;
     }
     if(addedSent>0){ try{ await notify({ toRole:'reception', requestId:null, requestNumber:null, message:`تم استيراد ${addedSent} طلب فحص جديد من ملف إكسل` }); }catch(e){} }
-    toast(`تم استيراد ${added} طلب جديد${advanced? `، وتحديث مرحلة ${advanced} طلب قائم` : ''}${dup? `، وتجاهل ${dup} مكرر` : ''}`);
+    toast(`تم استيراد ${added} طلب جديد${advanced? `، وتحديث مرحلة ${advanced} طلب قائم` : ''}${filled? `، وإكمال بيانات ${filled} طلب` : ''}${dup? `، وتجاهل ${dup} مكرر` : ''}`);
     wrap.remove();
   };
 }
@@ -1856,6 +1886,7 @@ function requestCard(r){
     <div class="grid grid-cols-2 gap-y-1.5 text-xs mb-3">
       <div class="col-span-2"><span style="color:var(--ink-soft)">الشركة: </span>${esc(r.companyName)}</div>
       <div class="col-span-2"><span style="color:var(--ink-soft)">الفرع: </span>${esc(r.branch||'—')}</div>
+      <div class="col-span-2"><span style="color:var(--ink-soft)">الكفالة: </span>${esc(r.sponsor||'—')}</div>
       <div class="col-span-2"><span style="color:var(--ink-soft)">فاتورة باسم: </span>${esc(r.billingCompany)}</div>
       <div class="col-span-2"><span style="color:var(--ink-soft)">تاريخ الطلب: </span>${fmtDT(r.createdAt)}</div>
     </div>
@@ -2094,7 +2125,8 @@ function renderLog(){
       </div>
     </div>` : ''}` : ''}
     <div class="flex items-center justify-end gap-2 mb-3" style="flex-wrap:wrap">
-      <button id="exportXlsxBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:#1E8449">${iconDownload}<span class="mr-1">تصدير Excel</span></button>
+      ${staffBtnHTML()}
+      <button id="exportXlsxBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:#1E8449">${iconDownload}<span class="mr-1">Excel بكل البيانات</span></button>
       <button id="exportPdfBtn" class="btn btn-ghost px-4 py-2 text-sm" style="color:var(--red)">${iconDownload}<span class="mr-1">تصدير PDF</span></button>
     </div>
     <div class="card p-4 mb-4">
@@ -2119,6 +2151,7 @@ function renderLog(){
     const none = $('#selNoneBtn'); if(none) none.onclick = ()=>{ S.selectedIds.clear(); renderLogTable(); };
     const del = $('#bulkDelBtn'); if(del) del.onclick = openBulkDeleteConfirm;
   }
+  $('#exportStaffBtn').onclick = ()=>exportStaff(exportItems());
   $('#exportXlsxBtn').onclick = exportExcel;
   $('#exportPdfBtn').onclick = exportPDF;
   const apply = ()=>{
@@ -2259,7 +2292,8 @@ const iconStageExam = `<svg width="18" height="18" viewBox="0 0 24 24" fill="non
 function renderStagePage(status, emptyTitle){
   const body = $('#pageBody'); if(!body) return;
   const items = S.requests.filter(r=>normStatus(r.status)===status).sort((a,b)=>(b[status+'At']||b.createdAt||'').localeCompare(a[status+'At']||a.createdAt||''));
-  body.innerHTML = `<div class="card overflow-hidden">${items.length ? requestsTable(items) : emptyState(emptyTitle, 'ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة.')}</div>`;
+  body.innerHTML = `${items.length ? `<div class="flex justify-end mb-3">${staffBtnHTML()}</div>` : ''}<div class="card overflow-hidden">${items.length ? requestsTable(items) : emptyState(emptyTitle, 'ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة.')}</div>`;
+  if(items.length) $('#exportStaffBtn').onclick = ()=>exportStaff(items);
   wireRequestTableEvents();
 }
 function renderCompleted(){
@@ -2291,9 +2325,11 @@ function renderCompleted(){
       ${monthKeys.map(k=>`<button class="btn ${k===S.completedMonth?'btn-brand':'btn-ghost'} px-4 py-2 text-sm" data-month="${k}" style="border-radius:999px;">
         ${esc(monthLabel(k))} <span style="opacity:.85">(${groups[k].length})</span>
       </button>`).join('')}
+      <span style="flex:1"></span>${staffBtnHTML()}
     </div>
     <div class="card overflow-hidden">${requestsTable(groups[S.completedMonth].slice().sort((a,b)=> (b.createdAt||'').localeCompare(a.createdAt||'')))}</div>`;
 
+  $('#exportStaffBtn').onclick = ()=>exportStaff(groups[S.completedMonth]);
   document.querySelectorAll('[data-month]').forEach(btn=>{
     btn.onclick = ()=>{ S.completedMonth = btn.dataset.month; renderCompleted(); };
   });
@@ -2393,6 +2429,7 @@ function openDetailModal(id){
         <div class="col-span-2"><span style="color:var(--ink-soft)">الإيميل: </span><span dir="ltr">${esc(r.employeeEmail||'—')}</span></div>
         <div class="col-span-2"><span style="color:var(--ink-soft)">الشركة: </span>${esc(r.companyName)}</div>
       <div class="col-span-2"><span style="color:var(--ink-soft)">الفرع: </span>${esc(r.branch||'—')}</div>
+      <div class="col-span-2"><span style="color:var(--ink-soft)">الكفالة: </span>${esc(r.sponsor||'—')}</div>
         <div class="col-span-2"><span style="color:var(--ink-soft)">فاتورة باسم: </span>${esc(r.billingCompany)}</div>
         <div class="col-span-2"><span style="color:var(--ink-soft)">نوع الفحص: </span>${esc(r.examType||'—')}</div>
         ${r.notes? `<div class="col-span-2"><span style="color:var(--ink-soft)">ملاحظات: </span>${esc(r.notes)}</div>`:''}
@@ -2562,6 +2599,7 @@ function openEditModal(id){
         </div>
         <div><label class="field-label">الشركة التي سيتم إصدار الفاتورة باسمها *</label><input required list="editBillingList" name="billingCompany" value="${esc(r.billingCompany)}"><datalist id="editBillingList"></datalist></div>
         <div><label class="field-label">الفرع الذي يعمل به الموظف</label><input list="editBranchesList" name="branch" value="${esc(r.branch||'')}" placeholder="اختر فرعاً أو اكتب فرعاً جديداً"><datalist id="editBranchesList"></datalist></div>
+        <div><label class="field-label">الكفالة (الكفيل)</label><input list="editSponsorsList" name="sponsor" value="${esc(r.sponsor||'')}" placeholder="الجهة التي على كفالتها الموظف"><datalist id="editSponsorsList"></datalist></div>
         <div>
           <label class="field-label">صورة الموظف</label>
           <div class="flex items-center gap-3">
@@ -2591,6 +2629,7 @@ function openEditModal(id){
   wrap.onclick = (e)=>{ if(e.target===wrap) wrap.remove(); };
   wrap.querySelector('#editCancelBtn').onclick = ()=>wrap.remove();
   wrap.querySelector('#editCompaniesList').innerHTML = S.companies.map(x=>`<option value="${esc(x)}">`).join('');
+  wrap.querySelector('#editSponsorsList').innerHTML = sponsorList().map(x=>`<option value="${esc(x)}">`).join('');
   wrap.querySelector('#editBranchesList').innerHTML = branchList().map(x=>`<option value="${esc(x)}">`).join('');
   wrap.querySelector('#editBillingList').innerHTML = S.companies.map(x=>`<option value="${esc(x)}">`).join('');
 
@@ -2636,6 +2675,7 @@ function openEditModal(id){
         companyName: data.companyName.trim(),
         billingCompany: data.billingCompany.trim(),
         branch: (data.branch||'').trim(),
+        sponsor: (data.sponsor||'').trim(),
         examType: (data.examType||'').trim(),
         notes: (data.notes||'').trim(),
         status: data.status,
