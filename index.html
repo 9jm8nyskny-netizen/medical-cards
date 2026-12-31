@@ -72,7 +72,7 @@
 'عربي':'Arabic','مفتوح':'Open','الشركه':'Company','حفظ':'Save','تعديل':'Edit','إضافة':'Add','تم الإرسال':'Sent','إرسال رسالة واتساب للموظف':'Send WhatsApp message to employee','تعديل بيانات الطلب':'Edit request data',
 };
 var PARTIAL = {
-'بانتظار زيارة العامل للمركز الطبي':'Awaiting employee visit to the medical center','لا توجد طلبات في مرحلة «تم الفحص»':'No requests in the “Examined” stage','لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
+'تم استيراد':'Imported','طلب جديد،':'new request(s),','وتحديث مرحلة':'and updated the stage of','طلب قائم':'existing request(s)','وتجاهل':'and ignored','مكرر':'duplicate(s)','بانتظار زيارة المركز:':'Awaiting center visit:','حالات غير مستوردة':'Statuses not imported','تم تحديث المرحلة من ملف إكسل':'Stage updated from Excel file','بانتظار زيارة العامل للمركز الطبي':'Awaiting employee visit to the medical center','لا توجد طلبات في مرحلة «تم الفحص»':'No requests in the “Examined” stage','لا توجد طلبات بانتظار اجتياز التثقيف':'No requests awaiting health education','ستظهر هنا الطلبات التي انتقلت إلى هذه المرحلة':'Requests that reach this stage will appear here','تصدير Excel':'Export Excel','تصدير PDF':'Export PDF','لا توجد طلبات للتصدير':'No requests to export','تم تصدير':'Exported','اختر «حفظ كـ PDF» من نافذة الطباعة':'Choose “Save as PDF” in the print dialog','تعذّر فتح نافذة الطباعة':'Could not open the print dialog','سجل طلبات الفحص الطبي':'Medical Exam Requests Log','اسم الموظف (عربي)':'Employee name (Arabic)','فاتورة باسم':'Invoice in name of','الموظف':'Employee','الاتصال':'Status','آخر دخول':'Last login','متصل الآن':'Online now','آخر ظهور':'Last seen','لم يدخل بعد':'Never signed in','الوضع الغامق':'Dark mode','الوضع الفاتح':'Light mode','تم تحديد':'Selected','بنجاح':'successfully','لم يسبق للموظف إجراء الفحص. تجديد':'Employee has not been examined before. Renewal','— تأكد من صلاحيات الحذف':'— check delete permissions','غير منتهية':'Not expired',
 'طلب فحص جديد رقم':'New exam request no.','تم إنشاء الطلب رقم':'Request created no.','تم إنشاء الطلب':'Request created','تم إكمال الطلب':'Request completed','تم رفض الطلب':'Request rejected','تم حذف الطلب':'Request deleted','تم حفظ التعديلات':'Changes saved',
 'اكتمل طلب الفحص رقم':'Exam request completed no.','تم رفض طلب الفحص رقم':'Exam request rejected no.','تحديث حالة طلب الفحص رقم':'Exam request status updated no.','هل أنت متأكد من حذف طلب رقم':'Are you sure you want to delete request no.','هل أنت متأكد من حذف حساب':'Are you sure you want to delete the account of',
 'تم تعديل بيانات الطلب بواسطة HR':'Request data edited by HR','تم فتح رسالة واتساب للموظف':'WhatsApp message opened for employee','تم استيراد الطلب من ملف إكسل':'Request imported from Excel file','طلب فحص جديد من ملف إكسل':'New exam request from Excel file',
@@ -480,7 +480,7 @@ const db = getFirestore(fbApp);
 setPersistence(auth, browserSessionPersistence).catch(()=>{});
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261231105209';
+const APP_BUILD = '20261231110347';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -1649,7 +1649,7 @@ function normalizeHeader(h){
     .replace(/[_\-\/]/g,' ')
     .replace(/\s+/g,' ').trim();
 }
-const IMPORT_FIELD_LABELS = { employeeNameAr:'اسم الموظف', employeePhone:'رقم الجوال', employeeEmail:'الإيميل', employeeNameEn:'الاسم بالإنجليزي', idNumber:'رقم الهوية', companyName:'الشركة', billingCompany:'جهة الفاتورة', examType:'نوع الفحص', notes:'ملاحظات' };
+const IMPORT_FIELD_LABELS = { employeeNameAr:'اسم الموظف', employeePhone:'رقم الجوال', employeeEmail:'الإيميل', employeeNameEn:'الاسم بالإنجليزي', idNumber:'رقم الهوية', companyName:'الشركة', billingCompany:'جهة الفاتورة', examType:'نوع الفحص', notes:'ملاحظات', importStatus:'الحالة' };
 const IMPORT_FIELD_SYNONYMS = {
   employeeNameAr: ['اسم الموظف','الموظف','اسم الموظف بالعربي','اسم الموظف عربي','الاسم','اسم','name','employee','employee name','full name'],
   employeeEmail: ['الايميل','الإيميل','ايميل','إيميل','البريد','البريد الالكتروني','البريد الإلكتروني','email','e-mail','mail'],
@@ -1660,6 +1660,7 @@ const IMPORT_FIELD_SYNONYMS = {
   billingCompany: ['الفاتوره','فاتوره باسم','تصدر الفاتوره','الشركه الفاتوره','فاتوره تحت مسمى','تحت مسمى','billing','billing company','invoice company'],
   examType: ['نوع الفحص','الفحص','نوع الكشف','exam type','exam'],
   notes: ['ملاحظات','ملاحظه','notes','note'],
+  importStatus: ['الحاله','حاله','حاله الطلب','status'],
 };
 function matchColumn(headers, field, used=[]){
   const syns = IMPORT_FIELD_SYNONYMS[field];
@@ -1714,18 +1715,27 @@ function openImportModal(){
         });
 
         parsedRows = [];
-        let skipped = 0;
+        let skipped = 0, skippedStatus = 0;
         rows.forEach(row=>{
           const get = f => mapping[f] ? String(row[mapping[f]] ?? '').trim() : '';
           const employeeNameAr = get('employeeNameAr');
           const idNumber = get('idNumber');
           if(!employeeNameAr || !idNumber){ skipped++; return; }
-          const companyName = get('companyName') || '—';
+          // عمود الحالة (إن وُجد): «زيارة المركز» → طلب جديد، «التثقيف» → بانتظار اجتياز التثقيف، والباقي يُتجاهل
+          let importStatus = 'sent';
+          if(mapping.importStatus){
+            const st = get('importStatus');
+            if(/التثقيف/.test(st)) importStatus = 'education';
+            else if(/زيار/.test(st)) importStatus = 'sent';
+            else { skippedStatus++; return; }
+          }
+          const branchKey = headers.find(h=>normalizeHeader(h)==='الفرع');
+          const companyName = get('companyName') || (branchKey ? String(row[branchKey]||'').trim() : '') || '—';
           parsedRows.push({
             employeeNameAr, employeeNameEn: get('employeeNameEn'), idNumber, employeePhone: get('employeePhone'), employeeEmail: get('employeeEmail'),
             companyName,
             billingCompany: get('billingCompany') || companyName,
-            examType: get('examType'), notes: get('notes'),
+            examType: get('examType'), notes: get('notes'), status: importStatus,
           });
         });
 
@@ -1733,7 +1743,9 @@ function openImportModal(){
           `<div class="flex items-center justify-between text-xs" style="padding:.2rem 0;"><span style="color:var(--ink-soft)">${IMPORT_FIELD_LABELS[f]}</span><span class="font-bold" style="color:${h?'var(--brand)':'var(--ink-soft)'}">${h? esc(h) : '— لم يُكتشف —'}</span></div>`
         ).join('');
 
-        statusEl.innerHTML = `تم العثور على <b>${rows.length}</b> صف — سيتم استيراد <b style="color:var(--brand)">${parsedRows.length}</b> طلب${skipped? `، وتجاهل <b style="color:var(--red)">${skipped}</b> صف لنقص اسم الموظف أو رقم الهوية.` : '.'}`;
+        const nEdu = parsedRows.filter(r=>r.status==='education').length, nSent = parsedRows.length - nEdu;
+        const statusNote = mapping.importStatus ? `<br>بانتظار زيارة المركز: <b>${nSent}</b> — بانتظار اجتياز التثقيف: <b>${nEdu}</b>${skippedStatus? ` — حالات غير مستوردة: <b style="color:var(--red)">${skippedStatus}</b>`:''}` : '';
+        statusEl.innerHTML = `تم العثور على <b>${rows.length}</b> صف — سيتم استيراد <b style="color:var(--brand)">${parsedRows.length}</b> طلب${skipped? `، وتجاهل <b style="color:var(--red)">${skipped}</b> صف لنقص اسم الموظف أو رقم الهوية.` : '.'}${statusNote}`;
         previewEl.innerHTML = `
           <div class="card p-3 mt-3" style="background:var(--surface-2)">
             <div class="text-xs font-bold mb-2">الأعمدة المكتشفة تلقائياً:</div>
@@ -1757,9 +1769,25 @@ function openImportModal(){
     const confirmBtn = wrap.querySelector('#importConfirmBtn');
     const statusEl = wrap.querySelector('#importStatus');
     confirmBtn.disabled = true; confirmBtn.textContent = 'جارِ الاستيراد…';
-    let done = 0;
+    let done = 0, added = 0, advanced = 0, dup = 0, addedSent = 0;
+    const activeById = new Map();
+    S.requests.forEach(r=>{ if(normStatus(r.status)!=='rejected' && r.idNumber) activeById.set(String(r.idNumber).trim(), r); });
+    const RANK = { sent:0, examined:1, education:2, completed:3 };
     for(const row of parsedRows){
       try{
+        // طلب قائم بنفس رقم الهوية: لا نكرره؛ نرقّيه فقط إن كانت مرحلة الملف أبعد من مرحلته الحالية
+        const existing = activeById.get(String(row.idNumber).trim());
+        if(existing){
+          const cur = RANK[normStatus(existing.status)] ?? 0, want = RANK[row.status] ?? 0;
+          if(want > cur){
+            await updateDoc(doc(db,'requests',existing.id), { status: row.status, [row.status+'At']: nowISO(), updatedAt: nowISO() });
+            await addLog(existing.id, existing.requestNumber, 'تم تحديث المرحلة من ملف إكسل', `${STATUS[row.status].label} — بواسطة ${S.me.name || ''}`);
+            advanced++;
+          } else dup++;
+          done++;
+          statusEl.textContent = `جارِ الاستيراد… ${done} / ${parsedRows.length}`;
+          continue;
+        }
         const reqNumber = genReqNumber();
         const docData = {
           requestNumber: reqNumber,
@@ -1767,22 +1795,24 @@ function openImportModal(){
           idNumber: row.idNumber, employeePhone: row.employeePhone || '', employeeEmail: row.employeeEmail || '', photoURL: null,
           companyName: row.companyName, billingCompany: row.billingCompany,
           examType: row.examType || '', notes: row.notes || '',
-          status: 'sent', rejectionReason: '',
+          status: row.status || 'sent', rejectionReason: '',
           createdAt: nowISO(), createdBy: S.me.uid, createdByName: S.me.name || '',
           updatedAt: nowISO(),
         };
+        if(row.status==='education') docData.educationAt = nowISO();
         const refDoc = await addDoc(collection(db,'requests'), docData);
         await Promise.all([
           maybeAddLookup('companies', docData.companyName),
           maybeAddLookup('companies', docData.billingCompany),
         ]);
         await addLog(refDoc.id, reqNumber, 'تم استيراد الطلب من ملف إكسل', `بواسطة ${S.me.name || ''}`);
+        added++; if(row.status!=='education') addedSent++;
       }catch(err){ console.error('import row failed', err); }
       done++;
       statusEl.textContent = `جارِ الاستيراد… ${done} / ${parsedRows.length}`;
     }
-    try{ await notify({ toRole:'reception', requestId:null, requestNumber:null, message:`تم استيراد ${done} طلب فحص جديد من ملف إكسل` }); }catch(e){}
-    toast(`تم استيراد ${done} طلب بنجاح`);
+    if(addedSent>0){ try{ await notify({ toRole:'reception', requestId:null, requestNumber:null, message:`تم استيراد ${addedSent} طلب فحص جديد من ملف إكسل` }); }catch(e){} }
+    toast(`تم استيراد ${added} طلب جديد${advanced? `، وتحديث مرحلة ${advanced} طلب قائم` : ''}${dup? `، وتجاهل ${dup} مكرر` : ''}`);
     wrap.remove();
   };
 }
