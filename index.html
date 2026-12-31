@@ -478,7 +478,7 @@ const auth = initializeAuth(fbApp, { persistence:[browserSessionPersistence, bro
 const db = getFirestore(fbApp);
 
 /* ---- Auto-update: if a newer deploy exists, reload so nobody runs a stale cached/suspended copy ---- */
-const APP_BUILD = '20261231112238';
+const APP_BUILD = '20261231113027';
 let _lastUpdateCheck = 0;
 async function checkForUpdate(){
   try{
@@ -2454,17 +2454,30 @@ function normalizePhone(p){
   if(d.length===9 && d.startsWith('5')) return '966'+d;
   return d; // رقم بمفتاح دولة آخر يُترك كما أُدخل
 }
+/* موقّع رسالة الواتساب = موظف الموارد البشرية المسجّل دخوله. الاسم الكامل بالعربي والإنجليزي لمن في القائمة،
+   وغيرهم يُستخدم اسم حسابه كما هو. */
+const HR_SIGNERS = [
+  { ar:'خالد وليد عبدالمحسن القريني', en:'Khalid Waleed Abdulmohsen Al-Quraini', first:['خالد','khalid','khaled'], rest:['وليد','عبدالمحسن','القريني','قريني','waleed','walid','abdulmohsen','alquraini','quraini','alqurini'] },
+  { ar:'عبدالله سفر سعد ال سهواء الغامدي', en:'Abdullah Safar B Alghamdi', first:['عبدالله','بعدالله','abdullah','abdulla','abdallah'], rest:['سفر','سعد','سهواء','الغامدي','غامدي','safar','saad','alghamdi','ghamdi'] },
+];
+function waSigner(name){
+  const raw = String(name||'').trim();
+  const t = raw.toLowerCase().replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/عبد\s+/g,'عبد').replace(/\bal[\s-]+/g,'al').split(/[\s._-]+/).filter(Boolean);
+  const hit = HR_SIGNERS.find(p => p.first.includes(t[0]) && (t.length===1 || t.slice(1).some(x=>p.rest.includes(x))));
+  return hit ? { ar:hit.ar, en:hit.en } : { ar:raw, en:raw };
+}
 function buildWaMessage(r){
+  const me = waSigner(S.me.name);
   return `${r.employeeNameAr}
 
 السلام عليكم ورحمة الله وبركاته،
-معك خالد وليد عبدالمحسن القريني من قسم الموارد البشرية.
+${me.ar ? `معك ${me.ar} من قسم الموارد البشرية.` : 'معك قسم الموارد البشرية.'}
 يرجى التوجه إلى المركز الصحي لإجراء الفحص الطبي الخاص بإصدار كرت البلدية، مع إحضار صورة شخصية مقاس (4×6).
 في حال عدم الالتزام، سيتحمل الموظف مسؤولية أي مخالفات تصدر من البلدية نتيجة لذلك.
 شاكرين تعاونكم.
 
 Dear Employee,
-This is Khalid Waleed Abdulmohsen Al-Quraini from the HR Department.
+This is ${me.en ? `${me.en} from ` : ''}the HR Department.
 Please visit the health center for the medical examination required to issue your Municipality Health Card, and bring a personal photo (4×6 cm).
 Failure to comply will make you responsible for any resulting municipal fines.
 
